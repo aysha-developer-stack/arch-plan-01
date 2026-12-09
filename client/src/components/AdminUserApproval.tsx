@@ -30,6 +30,7 @@ interface UserStats {
 
 export const AdminUserApproval: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
+  const [totalUsers, setTotalUsers] = useState(0);
   const [stats, setStats] = useState<UserStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isActionLoading, setIsActionLoading] = useState(false);
@@ -41,8 +42,10 @@ export const AdminUserApproval: React.FC = () => {
   const fetchUsers = async () => {
     try {
       setIsLoading(true);
-      const response = await apiClient.get(`/api/admin/users?status=${filter}`);
-      setUsers(response.data.data);
+      const response = await apiClient.get(`/api/admin/users?status=${filter}&limit=1000`);
+      const nextUsers = response.data.data || [];
+      setUsers(nextUsers);
+      setTotalUsers(response.data.pagination?.total ?? nextUsers.length);
     } catch (error) {
       console.error('Error fetching users:', error);
       setMessage({ type: 'error', text: 'Failed to fetch users' });
@@ -123,13 +126,20 @@ export const AdminUserApproval: React.FC = () => {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    const date = new Date(dateString);
+    if (!dateString || Number.isNaN(date.getTime())) return 'Unknown';
+    return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
     });
+  };
+
+  const displayName = (user: User) => {
+    const named = `${user.firstName || ''} ${user.lastName || ''}`.trim();
+    return named || user.email;
   };
 
   return (
@@ -216,7 +226,7 @@ export const AdminUserApproval: React.FC = () => {
         <CardHeader>
           <CardTitle>Users</CardTitle>
           <CardDescription>
-            Manage user accounts and approval status
+            {isLoading ? 'Manage user accounts and approval status' : `Showing ${users.length} of ${totalUsers} users`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -232,16 +242,16 @@ export const AdminUserApproval: React.FC = () => {
           ) : (
             <div className="space-y-4">
               {users.map((user) => (
-                <div key={user._id} className="flex items-center justify-between p-4 border rounded-lg">
+                <div key={user.id || user._id} className="flex items-center justify-between p-4 border rounded-lg">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3">
                       <div>
                         <h3 className="font-medium">
-                          {user.firstName} {user.lastName}
+                          {displayName(user)}
                         </h3>
                         <p className="text-sm text-gray-500">{user.email}</p>
                         <p className="text-xs text-gray-400">
-                          Joined: {formatDate(user.createdAt)} • Downloads: {user.downloadCount}
+                          Joined: {formatDate(user.createdAt)} • Downloads: {user.downloadCount ?? 0}
                         </p>
                       </div>
                       {getStatusBadge(user.status)}

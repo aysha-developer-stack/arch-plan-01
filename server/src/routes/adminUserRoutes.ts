@@ -14,6 +14,58 @@ const appUserApprovalSchema = z.object({
 
 const router = Router();
 
+function toClientUser(row: any) {
+  const combinedName = [row.first_name, row.last_name].filter(Boolean).join(' ').trim();
+  const name = row.name || combinedName || '';
+  const nameParts = name.split(' ').filter(Boolean);
+
+  return {
+    id: row.id,
+    _id: row.id,
+    email: row.email,
+    name,
+    firstName: row.first_name || nameParts[0] || '',
+    lastName: row.last_name || nameParts.slice(1).join(' ') || '',
+    status: row.status,
+    rejectionReason: row.rejection_reason || row.rejectionReason || null,
+    createdAt: row.created_at || row.createdAt || null,
+    updatedAt: row.updated_at || row.updatedAt || null,
+    downloadCount: row.download_count ?? row.downloadCount ?? 0
+  };
+}
+
+async function listAppUsers(req: Request) {
+  const page = parseInt(req.query.page as string) || 1;
+  const limit = parseInt(req.query.limit as string) || 1000;
+  const status = req.query.status as string;
+  const rangeFrom = (page - 1) * limit;
+  const rangeTo = rangeFrom + limit - 1;
+
+  let query = supabase
+    .from('app_users')
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false });
+
+  if (status && status !== 'all') {
+    query = query.eq('status', status);
+  }
+
+  const { data: users, error, count } = await query.range(rangeFrom, rangeTo);
+  if (error) {
+    throw error;
+  }
+
+  return {
+    users: (users || []).map(toClientUser),
+    pagination: {
+      page,
+      limit,
+      total: count,
+      pages: Math.ceil((count || 0) / limit)
+    }
+  };
+}
+
 // Get all pending users (admin only)
 router.get('/pending', authenticateAdmin, async (req: Request, res: Response) => {
   try {
@@ -43,33 +95,12 @@ router.get('/pending', authenticateAdmin, async (req: Request, res: Response) =>
 // Get all users with pagination (admin only)
 router.get('/', authenticateAdmin, async (req: Request, res: Response) => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 10;
-    const status = req.query.status as string;
-    const rangeFrom = (page - 1) * limit;
-    const rangeTo = rangeFrom + limit - 1;
-
-    let query = supabase.from('app_users').select('*', { count: 'exact' });
-
-    if (status && status !== 'all') {
-      query = query.eq('status', status);
-    }
-
-    const { data: users, error, count } = await query.range(rangeFrom, rangeTo);
-
-    if (error) {
-      throw error;
-    }
+    const { users, pagination } = await listAppUsers(req);
 
     res.status(200).json({
       success: true,
       data: users,
-      pagination: {
-        page,
-        limit,
-        total: count,
-        pages: Math.ceil((count || 0) / limit)
-      }
+      pagination
     });
   } catch (error) {
     console.error('Error fetching users:', error);
@@ -83,33 +114,12 @@ router.get('/', authenticateAdmin, async (req: Request, res: Response) => {
 // Get all users with pagination (admin only) - keeping the /all route for backward compatibility
 router.get('/all', authenticateAdmin, async (req: Request, res: Response) => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 10;
-    const status = req.query.status as string;
-    const rangeFrom = (page - 1) * limit;
-    const rangeTo = rangeFrom + limit - 1;
-
-    let query = supabase.from('app_users').select('*', { count: 'exact' });
-
-    if (status) {
-      query = query.eq('status', status);
-    }
-
-    const { data: users, error, count } = await query.range(rangeFrom, rangeTo);
-
-    if (error) {
-      throw error;
-    }
+    const { users, pagination } = await listAppUsers(req);
 
     res.status(200).json({
       success: true,
       data: users,
-      pagination: {
-        page,
-        limit,
-        total: count,
-        pages: Math.ceil((count || 0) / limit)
-      }
+      pagination
     });
   } catch (error) {
     console.error('Error fetching users:', error);
