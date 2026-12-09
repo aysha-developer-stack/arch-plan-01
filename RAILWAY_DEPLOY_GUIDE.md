@@ -30,10 +30,10 @@
 ```
 NODE_ENV=production
 PORT=3000
-MONGODB_URI=mongodb://archplan:Archplan1234%24@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/Archplan?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
-JWT_SECRET=railway_archplan_jwt_secret_2024_production
+MONGODB_URI=mongodb://archplan:YOUR_DB_PASSWORD@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/Archplan?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
+JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
-SESSION_SECRET=railway_archplan_session_secret_2024_production
+SESSION_SECRET=your_session_secret
 ```
 
 ### Step 4: Get Your App URL

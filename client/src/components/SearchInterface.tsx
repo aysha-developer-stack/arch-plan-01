@@ -224,7 +224,7 @@ export default function SearchInterface() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Search Hero Section */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-8 motion-rise">
         <h2 className="text-3xl font-bold text-slate-900 mb-4">Find Your Perfect Architectural Plan</h2>
         <p className="text-lg text-slate-600 max-w-2xl mx-auto">
           Search through thousands of professionally designed architectural plans based on your specific site requirements and preferences.
@@ -232,7 +232,7 @@ export default function SearchInterface() {
       </div>
 
       {/* Advanced Search Filters */}
-      <Card className="mb-8">
+      <Card className="mb-8 motion-rise motion-delay-2">
         <CardContent className="p-6">
           <div className="space-y-6">
           </div>
@@ -1504,8 +1504,8 @@ export default function SearchInterface() {
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {plans.map((plan) => (
-                  <PlanCard key={plan.id} plan={plan} />
+                {plans.map((plan, index) => (
+                  <PlanCard key={plan.id} plan={plan} index={index} />
                 ))}
               </div>
               
@@ -1566,7 +1566,7 @@ export default function SearchInterface() {
       ) : (
         <Card>
           <CardContent className="p-12">
-            <div className="text-center mb-8">
+            <div className="text-center mb-8 motion-rise">
               <Search className="w-12 h-12 text-slate-400 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-slate-900 mb-4">Ready to Find Your Perfect Plan?</h3>
               <p className="text-slate-600 max-w-2xl mx-auto">

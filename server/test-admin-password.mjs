@@ -36,8 +36,7 @@ async function testAdminPassword() {
     console.log('🔑 Stored password hash:', admin.password.substring(0, 20) + '...');
 
     // Test the password
-    const testPassword = 'Vividarch4321$$';
-    console.log('🧪 Testing password:', testPassword);
+    const testPassword = process.env.ADMIN_PASSWORD;
     
     const isMatch = await admin.comparePassword(testPassword);
     console.log('✅ Password match result:', isMatch);

@@ -47,13 +47,12 @@ async function createAdmin() {
     // Create new admin user
     const admin = new Admin({
       email: 'archplan.vivid@gmail.com',
-      password: 'Vividarch4321$$'
+      password: process.env.ADMIN_PASSWORD
     });
 
     await admin.save();
     console.log('✅ Admin user created successfully!');
     console.log('📧 Email: archplan.vivid@gmail.com');
-    console.log('🔑 Password: Vividarch4321$$');
     console.log('🆔 Admin ID:', admin._id);
 
     // Verify the admin was created
@@ -62,7 +61,7 @@ async function createAdmin() {
       console.log('✅ Verification: Admin user found in database');
       
       // Test password comparison
-      const isMatch = await verifyAdmin.comparePassword('Vividarch4321$$');
+      const isMatch = await verifyAdmin.comparePassword(process.env.ADMIN_PASSWORD);
       console.log('🧪 Password verification test:', isMatch ? '✅ PASS' : '❌ FAIL');
     }
 

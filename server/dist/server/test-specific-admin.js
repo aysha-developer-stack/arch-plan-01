@@ -35,18 +35,16 @@ async function testSpecificAdmin() {
         }
         console.log('');
         // Test 3: Try to authenticate with known credentials
-        console.log('3️⃣ Testing authentication with Vividarch4321$$...');
         try {
-            const authResult = await authenticateAdmin('archplan.vivid@gmail.com', 'Vividarch4321$$');
+            const authResult = await authenticateAdmin('archplan.vivid@gmail.com', process.env.ADMIN_PASSWORD);
             console.log('✅ Authentication successful!');
             console.log('👤 Admin:', authResult.admin);
         }
         catch (authErr) {
             console.log('❌ Authentication failed:', authErr.message);
             // Test with alternative password
-            console.log('🔄 Trying alternative password: ArchPlan2024!...');
             try {
-                const authResult2 = await authenticateAdmin('archplan.vivid@gmail.com', 'ArchPlan2024!');
+                const authResult2 = await authenticateAdmin('archplan.vivid@gmail.com', process.env.ADMIN_PASSWORD);
                 console.log('✅ Authentication successful with alternative password!');
                 console.log('👤 Admin:', authResult2.admin);
             }

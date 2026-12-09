@@ -31,14 +31,14 @@ Replace these placeholder values in `server/.env` with your actual credentials:
 
 ```env
 # MongoDB Configuration
-MONGODB_URI=mongodb+srv://archplan1:Data1234@cluster1.jsicxbh.mongodb.net/Archplan?retryWrites=true&w=majority&appName=Cluster1
+MONGODB_URI=mongodb+srv://YOUR_DB_USER:YOUR_DB_PASSWORD@cluster1.jsicxbh.mongodb.net/Archplan?retryWrites=true&w=majority&appName=Cluster1
 
 # JWT Configuration
 JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
 
 # Email Configuration
 EMAIL_USER=archplan.vivid@gmail.com
-EMAIL_PASSWORD=obst taqz lagh xfbu
+EMAIL_PASSWORD=your_email_app_password
 ```
 
 ### Step 3: Verify .env is Ignored

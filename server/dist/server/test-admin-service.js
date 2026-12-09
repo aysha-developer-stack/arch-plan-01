@@ -16,7 +16,7 @@ async function testAdminService() {
         console.log('');
         // Test 3: Authenticate admin
         console.log('3️⃣ Testing authenticateAdmin()...');
-        const authResult = await authenticateAdmin('archplan.vivid@gmail.com', 'ArchPlan2024!');
+        const authResult = await authenticateAdmin('archplan.vivid@gmail.com', process.env.ADMIN_PASSWORD);
         console.log('✅ Authentication result:', {
             admin: authResult.admin,
             sessionExists: !!authResult.session

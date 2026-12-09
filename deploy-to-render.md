@@ -35,7 +35,7 @@ Click "Advanced" and add these environment variables:
 ```
 NODE_ENV=production
 PORT=10000
-MONGODB_URI=mongodb://archplan:Archplan1234%24@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/Archplan?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
+MONGODB_URI=mongodb://archplan:YOUR_DB_PASSWORD@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/Archplan?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
 JWT_SECRET=your_super_secure_jwt_secret_key_here_change_this_in_production
 JWT_EXPIRES_IN=7d
 SESSION_SECRET=your_session_secret_key_here_change_this_in_production

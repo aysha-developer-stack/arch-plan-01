@@ -9,7 +9,7 @@ async function createAdminUser() {
     console.log('🔗 Creating admin user...');
     
     const adminEmail = 'archplan.vivid@gmail.com';
-    const adminPassword = 'Vividarch4321$$';
+    const adminPassword = process.env.ADMIN_PASSWORD;
     const adminName = 'ArchPlan Admin';
 
     console.log('📧 Email:', adminEmail);
@@ -27,7 +27,6 @@ async function createAdminUser() {
     if (error.message && error.message.includes('already registered')) {
       console.log('👤 Admin user already exists with this email');
       console.log('📧 Email:', 'archplan.vivid@gmail.com');
-      console.log('🔑 Password:', 'Vividarch4321$$');
       console.log('🌐 You can login at: http://localhost:5000/admin/login');
     } else {
       console.error('❌ Error creating admin user:', error.message || error);

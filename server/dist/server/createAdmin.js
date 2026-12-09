@@ -44,12 +44,11 @@ async function createAdmin() {
         // Create new admin user
         const admin = new Admin({
             email: 'archplan.vivid@gmail.com',
-            password: 'Vividarch4321$$'
+            password: process.env.ADMIN_PASSWORD
         });
         await admin.save();
         console.log('✅ Admin user created successfully!');
         console.log('📧 Email: archplan.vivid@gmail.com');
-        console.log('🔑 Password: Vividarch4321$$');
     }
     catch (error) {
         console.error('❌ Error creating admin user:', error);

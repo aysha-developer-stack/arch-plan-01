@@ -111,3 +111,85 @@ body {
 
 .font-montserrat { font-family: 'Montserrat', sans-serif; }
 .font-nunito { font-family: 'Nunito', sans-serif; }
+
+/* Motion only. Resting layout, color, and type stay the same. */
+@keyframes motion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.motion-page {
+  animation: motion-fade 0.4s ease backwards;
+}
+
+.motion-fade {
+  animation: motion-fade 0.5s ease backwards;
+}
+
+.motion-rise {
+  animation: motion-rise 0.6s ease backwards;
+}
+
+.motion-delay-2 {
+  animation-delay: 0.12s;
+}
+
+.motion-stagger > * {
+  animation: motion-rise 0.55s ease backwards;
+}
+
+.motion-stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.motion-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.motion-stagger > *:nth-child(3) { animation-delay: 0.2s; }
+.motion-stagger > *:nth-child(4) { animation-delay: 0.28s; }
+.motion-stagger > *:nth-child(5) { animation-delay: 0.36s; }
+.motion-stagger > *:nth-child(6) { animation-delay: 0.44s; }
+.motion-stagger > *:nth-child(n + 7) { animation-delay: 0.5s; }
+
+.motion-card {
+  animation: motion-rise 0.5s ease backwards;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.motion-card:hover {
+  transform: translateY(-4px);
+}
+
+.motion-media img {
+  transition: transform 0.55s ease;
+}
+
+.motion-media:hover img {
+  transform: scale(1.045);
+}
+
+button.inline-flex {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button.inline-flex:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-page,
+  .motion-fade,
+  .motion-rise,
+  .motion-card,
+  .motion-stagger > * {
+    animation: none;
+  }
+
+  .motion-card:hover,
+  .motion-media:hover img,
+  button.inline-flex:active {
+    transform: none;
+  }
+}

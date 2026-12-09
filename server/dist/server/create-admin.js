@@ -6,7 +6,7 @@ async function createAdminUser() {
     try {
         console.log('🔗 Creating admin user with specific ID...');
         const email = "archplan.vivid@gmail.com";
-        const password = "Vividarch4321$$";
+        const password = process.env.ADMIN_PASSWORD;
         const name = "ArchPlan Admin";
         const adminId = "829aa91c-5eef-4465-bbaa-bb32b2c2240c";
         console.log('📧 Email:', email);

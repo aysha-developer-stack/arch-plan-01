@@ -31,7 +31,7 @@ async function createSupabaseAdmin() {
     console.log('📍 Supabase URL:', supabaseUrl);
 
     const adminEmail = 'archplan.vivid@gmail.com';
-    const adminPassword = 'Vividarch4321$$';
+    const adminPassword = process.env.ADMIN_PASSWORD;
     const adminName = 'ArchPlan Admin';
 
     // Check if admin already exists in auth.users
@@ -85,7 +85,6 @@ async function createSupabaseAdmin() {
 
       console.log('🎉 Admin setup complete! You can now login with:');
       console.log('📧 Email:', adminEmail);
-      console.log('🔑 Password:', adminPassword);
       return;
     }
 
@@ -150,7 +149,6 @@ async function createSupabaseAdmin() {
 
     console.log('🎉 Admin user created successfully!');
     console.log('📧 Email:', adminEmail);
-    console.log('🔑 Password:', adminPassword);
     console.log('🌐 You can now login at: http://localhost:5000/admin/login');
 
   } catch (error) {

@@ -13,9 +13,10 @@ import { AxiosError } from "axios";
 
 interface PlanCardProps {
   plan: IPlan;
+  index?: number;
 }
 
-export default function PlanCard({ plan }: PlanCardProps) {
+export default function PlanCard({ plan, index = 0 }: PlanCardProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isDownloading, setIsDownloading] = useState(false);
@@ -72,8 +73,11 @@ export default function PlanCard({ plan }: PlanCardProps) {
 
   return (
     <>
-    <Card className="overflow-hidden hover:shadow-md transition-shadow">
-      <div className="w-full h-48 bg-slate-200 flex items-center justify-center overflow-hidden">
+    <Card
+      className="overflow-hidden hover:shadow-md transition-shadow motion-card"
+      style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
+    >
+      <div className="motion-media w-full h-48 bg-slate-200 flex items-center justify-center overflow-hidden">
         {plan.images && plan.images.length > 0 && plan.images[0].fileId ? (
           <img 
             src={`/api/plans/${plan.id}/images/${plan.images[0].fileId}`}

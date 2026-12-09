@@ -15,6 +15,7 @@ import Home from '@/pages/home';
 import SearchInterface from '@/components/SearchInterface';
 import Logout from '@/components/Logout';
 import NotFound from '@/pages/not-found';
+import PageFade from '@/components/PageFade';
 import { AuthPage } from '@/pages/AuthPage';
 import UserSignup from '@/components/UserSignup';
 import UserLogin from '@/components/UserLogin';
@@ -58,6 +59,7 @@ const AdminRoutes = () => {
   }
 
   return (
+    <PageFade>
     <Switch>
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin">
@@ -74,6 +76,7 @@ const AdminRoutes = () => {
       </Route>
       <Route component={NotFound} />
     </Switch>
+    </PageFade>
   );
 };
 
@@ -99,6 +102,7 @@ const PublicRoutes = () => {
   }
 
   return (
+    <PageFade>
     <Switch>
       <Route path="/" component={Landing} />
       <Route path="/auth" component={AuthPage} />
@@ -112,6 +116,7 @@ const PublicRoutes = () => {
       <Route path="/logout" component={Logout} />
       <Route component={NotFound} />
     </Switch>
+    </PageFade>
   );
 };
 

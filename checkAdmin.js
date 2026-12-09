@@ -47,7 +47,7 @@ async function checkAdminUser() {
       
       // Create admin user if not exists
       const bcrypt = await import('bcrypt');
-      const hashedPassword = await bcrypt.hash('Vividarch4321$$', 10);
+      const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
       
       const newAdmin = new Admin({
         email: 'archplan.vivid@gmail.com',

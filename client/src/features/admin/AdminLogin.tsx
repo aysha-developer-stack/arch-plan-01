@@ -88,7 +88,7 @@ const AdminLogin: React.FC = () => {
       }}
     >
       <main 
-        className="text-center relative text-white"
+        className="text-center relative text-white motion-rise"
         style={{
           width: 'min(520px, 92vw)',
           padding: '56px 42px 54px',

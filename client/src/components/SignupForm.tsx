@@ -78,7 +78,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ onSuccess, onSwitchToLog
   };
 
   return (
-    <main className="glass-card w-full max-w-lg mx-auto text-center" style={{ padding: '56px 42px 54px', position: 'relative' }} role="main" aria-label="User Signup">
+    <main className="glass-card motion-rise w-full max-w-lg mx-auto text-center" style={{ padding: '56px 42px 54px', position: 'relative' }} role="main" aria-label="User Signup">
       {/* Avatar */}
       <div className="glass-avatar mx-auto mb-6" aria-hidden="true">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="glass-avatar-icon">

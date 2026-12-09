@@ -9,7 +9,7 @@ async function createAdminUser() {
     console.log('🔗 Creating admin user with specific ID...');
     
     const email = "archplan.vivid@gmail.com";
-    const password = "Vividarch4321$$";
+    const password = process.env.ADMIN_PASSWORD;
     const name = "ArchPlan Admin";
     const adminId = "829aa91c-5eef-4465-bbaa-bb32b2c2240c";
     
@@ -104,7 +104,6 @@ async function createAdminUser() {
     }
     
     console.log('\n🌐 You can try to login at: http://localhost:5000/admin/login');
-    console.log('🔑 Password:', password);
     
   } catch (error: any) {
     console.error('❌ Error creating admin user:', error.message || error);

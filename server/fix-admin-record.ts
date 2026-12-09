@@ -9,7 +9,7 @@ async function fixAdminRecord() {
     console.log('🔧 Fixing admin record...');
     
     const email = "archplan.vivid@gmail.com";
-    const password = "Vividarch4321$$";
+    const password = process.env.ADMIN_PASSWORD;
     const oldAdminId = "829aa91c-5eef-4465-bbaa-bb32b2c2240c";
     const newUserId = "c0e7c39e-8ed3-408e-8c22-b0c631aeafa3";
     
@@ -115,7 +115,6 @@ async function fixAdminRecord() {
     
     console.log('\n🌐 You can now login at: http://localhost:5000/admin/login');
     console.log('🔑 Email:', email);
-    console.log('🔑 Password:', password);
     
   } catch (error: any) {
     console.error('❌ Error fixing admin record:', error.message || error);

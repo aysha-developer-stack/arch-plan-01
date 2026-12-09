@@ -92,7 +92,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup }) => {
   };
 
   return (
-    <main className="glass-card w-full max-w-lg mx-auto text-center" style={{ padding: '56px 42px 54px', position: 'relative' }} role="main" aria-label="User Login">
+    <main className="glass-card motion-rise w-full max-w-lg mx-auto text-center" style={{ padding: '56px 42px 54px', position: 'relative' }} role="main" aria-label="User Login">
       {/* Avatar */}
       <div className="glass-avatar mx-auto mb-6" aria-hidden="true">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="glass-avatar-icon">

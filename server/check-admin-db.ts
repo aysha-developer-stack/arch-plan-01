@@ -20,7 +20,7 @@ async function checkAdminRecord() {
     console.log('\n🔑 Attempting to sign in with admin credentials...');
     const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
       email: 'archplan.vivid@gmail.com',
-      password: 'Vividarch4321$$'
+      password: process.env.ADMIN_PASSWORD
     });
     
     if (signInError) {

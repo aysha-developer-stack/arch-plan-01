@@ -45,7 +45,7 @@ async function debugAdminTable() {
         console.log('\n4️⃣ Checking auth user...');
         const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
             email: 'archplan.vivid@gmail.com',
-            password: 'Vividarch4321$$'
+            password: process.env.ADMIN_PASSWORD
         });
         if (signInError) {
             console.error('❌ Sign in failed:', signInError.message);

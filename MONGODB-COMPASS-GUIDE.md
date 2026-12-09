@@ -14,7 +14,7 @@ Based on the debug results, here's where your data is stored:
 ### 1. Connection String
 Use this connection string in MongoDB Compass:
 ```
-mongodb://archplan:Archplan1234%24@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
+mongodb://archplan:YOUR_DB_PASSWORD@ac-wetjcv6-shard-00-00.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-01.jsicxbh.mongodb.net:27017,ac-wetjcv6-shard-00-02.jsicxbh.mongodb.net:27017/?replicaSet=atlas-eacbt0-shard-0&ssl=true&authSource=admin
 ```
 
 ### 2. Navigate to Your Data

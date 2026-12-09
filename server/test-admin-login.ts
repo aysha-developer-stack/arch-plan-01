@@ -5,10 +5,9 @@ async function testAdminLogin() {
     console.log('🔑 Testing admin login...');
     
     const email = 'archplan.vivid@gmail.com';
-    const password = 'Vividarch4321$$';
+    const password = process.env.ADMIN_PASSWORD;
     
     console.log(`📧 Email: ${email}`);
-    console.log(`🔒 Password: ${password}`);
     
     const result = await authenticateAdmin(email, password);
     

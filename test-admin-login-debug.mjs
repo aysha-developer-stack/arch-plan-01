@@ -11,7 +11,7 @@ const testAdminLogin = async () => {
       },
       body: JSON.stringify({
         email: 'archplan.vivid@gmail.com',
-        password: 'Vividarch4321$$'
+        password: process.env.ADMIN_PASSWORD
       })
     });
 

@@ -119,7 +119,7 @@ export default function UserSignup() {
         }}
       >
         <main 
-          className="w-full max-w-md mx-4 text-center relative text-white p-14 rounded-2xl"
+          className="w-full max-w-md mx-4 text-center relative text-white p-14 rounded-2xl motion-rise"
           style={{
             background: 'rgba(255, 255, 255, 0.12)',
             backdropFilter: 'blur(14px)',
@@ -204,7 +204,7 @@ export default function UserSignup() {
       }}
     >
       <main 
-        className="w-full max-w-md mx-4 text-center relative text-white p-14 rounded-2xl"
+        className="w-full max-w-md mx-4 text-center relative text-white p-14 rounded-2xl motion-rise"
         style={{
           background: 'rgba(255, 255, 255, 0.12)',
           backdropFilter: 'blur(14px)',

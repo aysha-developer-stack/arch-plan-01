@@ -3,7 +3,7 @@ async function fixAdminAuth() {
     try {
         console.log('🔧 Fixing admin authentication...');
         const email = 'archplan.vivid@gmail.com';
-        const password = 'Vividarch4321$$';
+        const password = process.env.ADMIN_PASSWORD;
         const name = 'ArchPlan Admin';
         // 1. Sign in with the admin credentials
         console.log('\n1️⃣ Signing in with admin credentials...');

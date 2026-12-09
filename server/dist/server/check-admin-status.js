@@ -6,7 +6,7 @@ async function checkAdminStatus() {
     try {
         console.log('🔍 Checking admin user status...');
         const adminEmail = 'archplan.vivid@gmail.com';
-        const adminPassword = 'Vividarch4321$$';
+        const adminPassword = process.env.ADMIN_PASSWORD;
         // Try to sign in to see if the user exists
         console.log('\n1️⃣ Attempting to sign in...');
         const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
