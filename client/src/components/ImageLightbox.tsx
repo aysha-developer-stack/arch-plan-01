@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, X, Download } from "lucide-react";
+import PreviewFilmstrip from "@/components/PreviewFilmstrip";
 
 interface ImageData {
   fileName: string;
@@ -114,7 +115,7 @@ export default function ImageLightbox({ images, isOpen, onClose, initialIndex = 
           )}
 
           {/* Main Image */}
-          <div className="w-full h-full flex items-center justify-center p-8">
+          <div className="w-full h-full flex items-center justify-center p-8 pb-32">
             <img
               src={`/api/files/${images[currentIndex]?.filePath}`}
               alt={images[currentIndex]?.fileName || 'Image'}
@@ -126,41 +127,11 @@ export default function ImageLightbox({ images, isOpen, onClose, initialIndex = 
             />
           </div>
 
-          {/* Image Counter */}
-          {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50">
-              <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
-                {currentIndex + 1} / {images.length}
-              </div>
-            </div>
-          )}
-
-          {/* Thumbnail Strip */}
-          {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 mb-8">
-              <div className="flex space-x-2 bg-black/50 p-2 rounded-lg max-w-md overflow-x-auto">
-                {images.map((image, index) => (
-                  <button
-                    key={index}
-                    className={`flex-shrink-0 w-12 h-12 rounded overflow-hidden border-2 transition-all ${
-                      index === currentIndex ? 'border-white' : 'border-transparent opacity-60 hover:opacity-80'
-                    }`}
-                    onClick={() => setCurrentIndex(index)}
-                  >
-                    <img
-                      src={`/api/files/${image.filePath}`}
-                      alt={`Thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2YzZjRmNiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM5NGEzYjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj4/PC90ZXh0Pjwvc3ZnPic=';
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <PreviewFilmstrip
+            images={images.map((image) => `/api/files/${image.filePath}`)}
+            currentIndex={currentIndex}
+            onSelect={setCurrentIndex}
+          />
         </div>
       </DialogContent>
     </Dialog>

@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminUserApproval } from "./AdminUserApproval";
+import PreviewFilmstrip from "./PreviewFilmstrip";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -2374,7 +2375,7 @@ return (
           )}
 
           {/* Main Image */}
-          <div className="w-full h-full flex items-center justify-center p-4">
+          <div className="w-full h-full flex items-center justify-center p-4 pb-32">
             {planLightboxImages[planCurrentImageIndex] && (
               <img
                 src={planLightboxImages[planCurrentImageIndex]}
@@ -2389,41 +2390,11 @@ return (
             )}
           </div>
 
-          {/* Image Counter */}
-          {planLightboxImages.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50">
-              <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
-                {planCurrentImageIndex + 1} / {planLightboxImages.length}
-              </div>
-            </div>
-          )}
-
-          {/* Thumbnail Strip */}
-          {planLightboxImages.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 mb-8">
-              <div className="flex space-x-2 bg-black/50 p-2 rounded-lg max-w-md overflow-x-auto">
-                {planLightboxImages.map((imageUrl, index) => (
-                  <button
-                    key={index}
-                    className={`flex-shrink-0 w-12 h-12 rounded overflow-hidden border-2 transition-all shadow-lg ${
-                      index === planCurrentImageIndex ? 'border-white shadow-white/50' : 'border-white/30 opacity-60 hover:opacity-80 hover:border-white/50'
-                    }`}
-                    onClick={() => setPlanCurrentImageIndex(index)}
-                  >
-                    <img
-                      src={imageUrl}
-                      alt={`Thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2YzZjRmNiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM5OWEzYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OL0E8L3RleHQ+PC9zdmc+';
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <PreviewFilmstrip
+            images={planLightboxImages}
+            currentIndex={planCurrentImageIndex}
+            onSelect={setPlanCurrentImageIndex}
+          />
         </div>
       </DialogContent>
     </Dialog>

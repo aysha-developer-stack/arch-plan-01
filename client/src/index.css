@@ -178,6 +178,32 @@ button.inline-flex:active {
   transform: scale(0.98);
 }
 
+.preview-scroll {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.16);
+}
+
+.preview-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.preview-scroll::-webkit-scrollbar-track {
+  margin: 0 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: #e2e8f0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-page,
   .motion-fade,

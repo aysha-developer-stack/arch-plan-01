@@ -10,6 +10,7 @@ import { apiRequest } from "@/lib/queryClient";
 import apiClient from "@/setupAxios";
 import type { IPlan } from "@shared/schema";
 import { AxiosError } from "axios";
+import PreviewFilmstrip from "@/components/PreviewFilmstrip";
 
 interface PlanCardProps {
   plan: IPlan;
@@ -305,7 +306,7 @@ export default function PlanCard({ plan, index = 0 }: PlanCardProps) {
           )}
 
           {/* Main Image */}
-          <div className="w-full h-full flex items-center justify-center p-4">
+          <div className="w-full h-full flex items-center justify-center p-4 pb-32">
             {lightboxImages[currentImageIndex] && (
               <img
                 src={lightboxImages[currentImageIndex]}
@@ -320,41 +321,11 @@ export default function PlanCard({ plan, index = 0 }: PlanCardProps) {
             )}
           </div>
 
-          {/* Image Counter */}
-          {lightboxImages.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50">
-              <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
-                {currentImageIndex + 1} / {lightboxImages.length}
-              </div>
-            </div>
-          )}
-
-          {/* Thumbnail Strip */}
-          {lightboxImages.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 mb-8">
-              <div className="flex space-x-2 bg-black/50 p-2 rounded-lg max-w-md overflow-x-auto">
-                {lightboxImages.map((imageUrl, index) => (
-                  <button
-                    key={index}
-                    className={`flex-shrink-0 w-12 h-12 rounded overflow-hidden border-2 transition-all shadow-lg ${
-                      index === currentImageIndex ? 'border-white shadow-white/50' : 'border-white/30 opacity-60 hover:opacity-80 hover:border-white/50'
-                    }`}
-                    onClick={() => setCurrentImageIndex(index)}
-                  >
-                    <img
-                      src={imageUrl}
-                      alt={`Thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2YzZjRmNiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM5OWEzYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OL0E8L3RleHQ+PC9zdmc+';
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <PreviewFilmstrip
+            images={lightboxImages}
+            currentIndex={currentImageIndex}
+            onSelect={setCurrentImageIndex}
+          />
         </div>
       </DialogContent>
     </Dialog>
